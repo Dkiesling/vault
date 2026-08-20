@@ -1,0 +1,6 @@
+data/
+*.log
+research_*.py
+search_*.py
+test_*.py
+*.md

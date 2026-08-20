@@ -1,0 +1,7 @@
+# Your account book and logs never leave this machine.
+data/
+*.log
+live.html
+dashboard.html
+__pycache__/
+*.pyc

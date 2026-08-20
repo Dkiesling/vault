@@ -1,0 +1,19 @@
+# Render blueprint. Point Render at this repo and it reads this file.
+#
+#   VAULT_KEY  set it to a passphrase — the URL is public, the app must not be
+#   disk       optional; without it the book resets whenever the service restarts
+services:
+  - type: web
+    name: vault
+    runtime: docker
+    plan: starter          # `free` also works but sleeps after 15 min idle
+    healthCheckPath: /healthz
+    envVars:
+      - key: VAULT_KEY
+        sync: false        # you type this in the Render dashboard
+      - key: DATA_DIR
+        value: /data
+    disk:
+      name: vault-data
+      mountPath: /data
+      sizeGB: 1
