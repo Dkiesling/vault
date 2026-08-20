@@ -3,7 +3,7 @@
 FROM python:3.12-slim
 
 WORKDIR /app
-COPY server.py paper.py fees.py candles.py watch.py ui.html app.js ./
+COPY server.py paper.py fees.py feed.py candles.py watch.py ui.html app.js ./
 
 # Where the account book lives. Mount a disk here to survive restarts; without
 # one the container still runs, it just starts fresh after a redeploy.
