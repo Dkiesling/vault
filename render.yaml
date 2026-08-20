@@ -1,16 +1,24 @@
 # Render blueprint. Point Render at this repo and it reads this file.
 #
-#   VAULT_KEY  set it to a passphrase — the URL is public, the app must not be
-#   disk       optional; without it the book resets whenever the service restarts
+# VAULT_KEY is required — the URL is public, so the app must not be.
+#
+# The `starter` plan plus a disk is what makes this behave like a real site:
+# always awake, so the watcher can fire take-profits at 3am, and the account
+# book survives restarts. Roughly $7.25/month.
+#
+# To run it free instead: set `plan: free` and DELETE the whole `disk:` block
+# (free plans cannot mount disks). The trade-off is real — the service sleeps
+# after 15 minutes idle, so nothing fires while it is asleep, and the book
+# resets on every restart. Use the in-app Backup button if you go that route.
 services:
   - type: web
     name: vault
     runtime: docker
-    plan: starter          # `free` also works but sleeps after 15 min idle
+    plan: starter
     healthCheckPath: /healthz
     envVars:
       - key: VAULT_KEY
-        sync: false        # you type this in the Render dashboard
+        sync: false        # you type this into the Render dashboard
       - key: DATA_DIR
         value: /data
     disk:
